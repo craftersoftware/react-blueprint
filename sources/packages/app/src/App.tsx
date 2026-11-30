@@ -27,7 +27,7 @@ function Header(props: ContentProps) {
           className: `App-logo ${editMode ? '' : 'App-logo-spin'}`,
           alt: 'logo'
         }}
-        render={(logo) => `${BASE_URL}${logo}`}
+        render={(logo: string) => `${BASE_URL}${logo}`}
       />
       <RenderField model={model} fieldId="subtitle_s" component="p" />
       <a className="App-link" href="https://reactjs.org" target="_blank" rel="noopener noreferrer">
@@ -39,7 +39,7 @@ function Header(props: ContentProps) {
             model={model}
             fieldId="body_html"
             renderTarget="dangerouslySetInnerHTML"
-            render={(value) => ({ __html: value })}
+            render={(value: string) => ({ __html: value })}
           />
         </div>
       </div>
