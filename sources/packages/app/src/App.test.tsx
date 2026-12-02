@@ -2,8 +2,9 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-// @craftercms/experience-builder ships ESM-style source, and its dependency tree includes
-// ESM-only packages such as uuid and @prettier/plugin-xml. Mocking it keeps that tree out of the test.
+// Without this mock, importing @craftercms/experience-builder/react fails under Jest 27 with
+// "Cannot find module 'rxjs/internal/observable/innerFrom'" from the nested @craftercms/studio-ui.
+// Jest 27 doesn't honor rxjs's package "exports" map.
 jest.mock('@craftercms/experience-builder/react', () => ({
   ExperienceBuilder: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
   RenderField: () => null,
